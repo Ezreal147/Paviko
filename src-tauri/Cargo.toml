@@ -1,0 +1,19 @@
+[package]
+name = "ns2-pro"
+version.workspace = true
+edition.workspace = true
+default-run = "ns2-pro"
+[build-dependencies]
+tauri-build = {version="2", features= [] }
+[dependencies]
+ns2-core.workspace = true
+ns2-ble.workspace = true
+ns2-output = {path="../crates/ns2-output"}
+tokio.workspace = true
+tauri = {version="2",features= ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+serde = {version="1",features= ["derive"] }
+serde_json="1"
+
+[dev-dependencies]
+ns2-ble = { workspace = true, features = ["test-replay"] }

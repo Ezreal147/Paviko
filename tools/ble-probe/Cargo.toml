@@ -1,0 +1,8 @@
+[package]
+name = "ble-probe"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+ns2-core.workspace = true
+tokio.workspace = true
+ns2-ble.workspace = true

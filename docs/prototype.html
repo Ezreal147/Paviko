@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NS2 Pro · Xbox 360 首版交互原型</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1118;--card:#151b25;--line:#29313e;--text:#eff4fc;--muted:#a2afc1;--accent:#75edce;--gold:#ffc785}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Segoe UI Variable","Microsoft YaHei UI",sans-serif}
+button,select,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--accent)}
+button,select{background:#212938;border:1px solid #354052;border-radius:9px;padding:9px 15px}
+button:hover,select:hover{filter:brightness(1.22)}
+:focus-visible{outline:3px solid #91baff;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+h1,h2,h3,p{margin:0}
+h1{font-size:27px;font-weight:600;letter-spacing:-.7px}
+h2{font-size:18px;font-weight:600}
+p,small,.muted{color:var(--muted)}
+small{font-size:12px}
+[hidden]{display:none!important}
+.wrap{max-width:1136px;margin:auto;padding:0 38px}
+header,.row,nav,.logo,footer,.group{display:flex;align-items:center;gap:12px}
+header,.row,footer{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line)}
+.logo{font-size:19px;font-weight:650;letter-spacing:-.5px}
+.logo svg{width:31px}
+nav{gap:8px}
+nav button{background:transparent;color:var(--muted);border:0;padding:8px 19px;font-weight:500}
+nav button[aria-pressed=true]{background:#1b3132;color:var(--accent)}
+.demo{font-size:12px;color:var(--gold);border:1px solid #664e39;background:#30271f;border-radius:7px;padding:4px 10px}
+.intro{padding:27px 0 22px;min-height:122px}
+.intro p{margin-top:4px}
+.primary{background:var(--accent);border:0;color:#092d28;font-weight:650;padding:11px 23px;min-width:126px}
+.primary:hover{filter:brightness(1.09)}
+.grid{display:grid;grid-template-columns:1.8fr 1fr;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:23px}
+.hero{display:flex;flex-direction:column;justify-content:space-between;position:relative;background:radial-gradient(ellipse at 50% 46%,#31445b66,transparent 68%),radial-gradient(#a9c4e016 .9px,transparent 1px) 0 0/17px 17px,#141b26}
+.hero .row{flex-wrap:wrap}
+.status{font-size:13px;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:100%;box-shadow:0 0 9px currentColor}
+.good,.value{color:var(--accent)}
+.warn{color:var(--gold)}
+#pad{width:100%;max-height:355px;display:block;user-select:none}
+#pad text{font-family:"Segoe UI",sans-serif;fill:#dfe7f3;text-anchor:middle;font-weight:600;pointer-events:none}
+#pad.online [data-key]{cursor:pointer}
+#pad.online [data-key]:hover circle,#pad.online [data-key]:hover rect{stroke:#d6f9ff;stroke-width:2}
+#pad .lit circle,#pad .lit rect{fill:var(--accent);stroke:var(--accent);filter:drop-shadow(0 0 6px #73fad680)}
+#pad .lit text{fill:#10282b}
+#pad:not(.online) #bodyPad{opacity:.63}
+.hero .bottom{border-top:1px solid #36404f;min-height:43px;padding-top:16px;font-size:13px}
+.side{display:grid;grid-template-rows:auto 1fr;gap:18px}
+.side h2{margin-bottom:13px;font-size:16px}
+.line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;gap:12px}
+.line+.line{border-top:1px solid var(--line)}
+.line>span:first-child{color:var(--muted)}
+.line strong{font-weight:500}
+.side select{padding:7px 9px;max-width:60%}
+.link{border:0;background:none;padding:0;color:var(--accent);font-weight:500}
+#outAction{margin-top:10px;font-size:13px}
+.side .row h2{margin:0}
+.side .row{margin-bottom:10px}
+.side .line{padding:7px 0}
+.side .status{font-weight:500}
+.switch{padding:0;border:none;background:transparent;display:flex;align-items:center;gap:10px}
+.switch:after{content:"";width:43px;height:24px;border-radius:20px;background:radial-gradient(circle at 12px 50%,#f5f8fc 8px,transparent 9px),#536071}
+.switch[aria-checked=true]:after{background:radial-gradient(circle at 31px 50%,#112722 8px,transparent 9px),var(--accent)}
+.flow{display:grid;grid-template-columns:1fr 58px 1fr;align-items:center;margin:20px 0}
+.endpoint{display:grid;gap:6px;padding:20px;border:1px solid var(--line);background:#101620;border-radius:12px}
+.endpoint b{font-size:18px;font-weight:600}
+.endpoint small{letter-spacing:1px}
+.arrow{font-size:24px;text-align:center;color:var(--muted)}
+.arrow.good{color:var(--accent)}
+.explain{background:#101620;padding:16px 18px;border-radius:12px;line-height:1.8;margin:16px 0}
+.guide p{margin:6px 0 0}
+.guide .row{flex-wrap:wrap}
+.guide h2{font-size:17px}
+.guide .line{padding:15px 0;flex-wrap:wrap}
+details.panel{margin-top:18px;padding:17px 24px}
+summary{cursor:pointer;color:var(--muted)}
+details p{font-size:13px;margin:12px 0 2px}
+.testkeys{display:flex;gap:7px;align-items:center;margin:12px 0 0;flex-wrap:wrap}
+.testkeys button{font:600 13px "Segoe UI";padding:5px 13px}
+.testkeys button.lit{color:#092d28;background:var(--accent)}
+.metric{font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}
+.metric small{font-weight:400}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 14px}
+.stats>div+div{border-left:1px solid #344050;padding-left:17px}
+#spark{width:100%;height:53px;display:block}
+footer{margin:21px 0 26px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+footer select{font-size:12px;padding:5px 9px}
+.duo{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.duo .panel,.check{padding:28px}
+.duo h2{margin-bottom:7px}
+.duo p{font-size:13px;margin-bottom:20px}
+.pairing{display:flex;gap:12px;margin:22px 0}
+.pairing button{flex:1}
+.pairing button[aria-pressed=true]{background:#163431;border-color:#59cdb2;color:var(--accent)}
+.keygrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.keygrid div{background:#10151e;border-radius:10px;padding:14px;display:flex;justify-content:space-around;align-items:center}
+kbd{border:1px solid #495469;border-radius:50%;width:32px;height:32px;display:inline-grid;place-content:center;font:bold 15px "Segoe UI";background:#252e3c}
+kbd:last-child{background:#183a36;color:var(--accent);border-color:#2d665e}
+input[type=range]{width:100%;margin:14px 0}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.check .row{padding:18px 0;gap:22px;border-bottom:1px solid var(--line)}
+.check p{margin-top:5px;font-size:13px}
+.check .status{flex-shrink:0}
+@media(max-width:910px){.wrap{padding:0 20px}.grid{grid-template-columns:1.43fr 1fr}.panel{padding:17px}.side{gap:13px}.side select{max-width:62%}.hero .bottom{gap:6px}.metric{font-size:22px}}
+@media(min-width:781px) and (max-height:780px){
+  header{height:64px}
+  .intro{min-height:96px;padding:13px 0}
+  #pad{max-height:302px}
+  .panel,.duo .panel,.check{padding:18px}
+  .side{gap:14px}
+  .side .row{margin-bottom:6px}
+  .hero .bottom{padding-top:10px;min-height:34px}
+  .stats{margin:5px 0 8px}
+  .duo p{margin-bottom:10px}
+  .duo hr{margin:12px 0}
+  .duo .line{padding:8px 0}
+  .guide p{margin-bottom:0}
+  footer{margin:14px 0}
+}
+@media(max-width:780px){header{height:auto;flex-wrap:wrap;padding:16px 0}nav{order:3;width:100%;gap:2px}nav button{flex:1;padding:8px 2px;white-space:nowrap}.grid,.duo{grid-template-columns:1fr}.intro{flex-wrap:wrap}.intro h1{font-size:23px}.wrap{padding:0 14px}.side{grid-template-rows:auto auto}.keygrid{gap:7px}.keygrid div{padding:9px}.check .row{flex-wrap:wrap;gap:7px}.flow{grid-template-columns:1fr 27px 1fr}.endpoint{padding:10px}.endpoint b{font-size:14px}.arrow{font-size:17px}.intro .switch{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#75edce"/><path d="M8 23V11l9 12V11m5 3h5m-2.5-2.5v5M22 22h5" fill="none" stroke="#112b2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>NS2 Pro</div>
+<nav aria-label="主导航"><button data-page="home" aria-pressed="true">手柄</button><button data-page="game">游戏输出</button><button data-page="map">按键映射</button><button data-page="diag">诊断</button></nav>
+<span class="demo">离线原型 · 模拟数据</span>
+</header>
+<section id="home">
+<div class="intro row"><div aria-live="polite"><h1 id="title">Switch 2 Pro Controller</h1><p id="hint"></p></div><button id="connect">断开连接</button></div>
+<div class="grid">
+<div class="panel hero">
+<div class="row"><span class="status" id="state"></span><small id="power"></small></div>
+<svg id="pad" viewBox="0 0 580 350" role="img" aria-label="手柄正面图，已连接时可点击 ABXY 或按键盘对应字母测试">
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#4e5766"/><stop offset=".32" stop-color="#323945"/><stop offset=".78" stop-color="#222934"/><stop offset="1" stop-color="#151c26"/></linearGradient>
+<linearGradient id="cap" x2=".35" y2="1"><stop stop-color="#48515f"/><stop offset=".65" stop-color="#272f3b"/><stop offset="1" stop-color="#151b24"/></linearGradient>
+<radialGradient id="thumb"><stop stop-color="#171d26"/><stop offset=".75" stop-color="#242c36"/><stop offset=".85" stop-color="#38404c"/><stop offset="1" stop-color="#11151c"/></radialGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="11" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+<g id="stick"><circle r="42" fill="#10141b" stroke="#4c5665" stroke-width="2"/><circle r="37" fill="none" stroke="currentColor" stroke-width="3"/><circle r="32" fill="url(#thumb)" stroke="#0d131a"/><circle r="24" stroke="#49515e" stroke-width="1.5" stroke-dasharray="1 2" fill="none"/></g>
+</defs>
+<g id="bodyPad">
+<g fill="#181e28" stroke="#566071" stroke-width="1.6"><path d="M109 80Q116 37 193 42L205 61M471 80Q464 37 387 42L375 61"/><rect x="238" y="46" width="16" height="8" rx="3"/></g>
+<path d="M168 54Q116 51 94 110Q61 192 58 266C56 313 96 329 127 293L173 235Q184 223 213 224H367Q396 223 407 235L453 293C484 329 524 313 522 266Q519 192 486 110Q464 51 412 54Z" fill="url(#shell)" stroke="#586172" stroke-width="1.6" filter="url(#shadow)"/>
+<path d="M103 95Q138 60 171 62H409Q442 60 477 95M81 285Q93 309 119 286M499 285Q487 309 461 286" stroke="#9eacc3" fill="none" opacity=".16" stroke-width="2"/>
+<g fill="#171d27" stroke="#5a6472"><rect x="212" y="83" width="20" height="6" rx="2"/><path d="M355 76h6v7h7v6h-7v7h-6v-7h-7v-6h7Z"/><rect x="245" y="109" width="22" height="22" rx="5"/><circle cx="256" cy="120" r="6" fill="#0b1017"/><circle cx="324" cy="120" r="13"/><rect x="410" y="195" width="26" height="24" rx="7"/></g>
+<text x="423" y="212" font-size="14">C</text>
+<path d="M317 120l7-6 7 6h-2v6h-10v-6Z" fill="#98a1ae"/>
+<use href="#stick" x="161" y="120" color="#7dbed3"/>
+<use href="#stick" x="355" y="179" color="#cb8f76"/>
+<g transform="translate(225,179)"><circle r="39" fill="#1d232d" stroke="#46505f"/><path d="M-11-32H11V-11H32V11H11V32H-11V11H-32V-11H-11Z" stroke="#10141b" stroke-width="3" stroke-linejoin="round" fill="url(#cap)"/><circle r="6" fill="#212733"/></g>
+<g id="keys" font-size="16" fill="url(#cap)" stroke="#0e131b" stroke-width="2"></g>
+<g id="led" fill="#0a1016"><rect x="273" y="211" width="5" height="4" rx="1"/><rect x="283" y="211" width="5" height="4" rx="1"/><rect x="293" y="211" width="5" height="4" rx="1"/><rect x="303" y="211" width="5" height="4" rx="1"/></g>
+</g>
+<g id="sync"><circle cx="246" cy="49" r="9" fill="none" stroke="#75edce" stroke-width="2"/><path d="M246 40V19h22" stroke="#75edce" fill="none"/><text x="295" y="24" font-size="14" style="fill:#75edce">SYNC</text></g>
+</svg>
+<div class="row bottom"><span id="event" aria-live="polite">点击图中 A、B、X、Y 测试</span><button class="link" data-go="map">按键映射 →</button></div>
+<div class="testkeys"><small>扩展按键</small><button data-extra="GL">GL</button><button data-extra="GR">GR</button><button data-extra="C">C</button></div>
+</div>
+<div class="side">
+<section class="panel">
+<div class="row"><h2>游戏输出</h2><span class="status" id="virtual"></span></div>
+<div class="line"><span>虚拟手柄</span><strong>Xbox 360 · XInput</strong></div>
+<div class="line"><span>ABXY 布局</span><select id="layout" aria-label="ABXY 布局"><option value="pos">按位置对应</option><option value="abc">按字母对应</option></select></div>
+<button id="outAction" class="link" data-go="game">管理游戏输出 →</button>
+</section>
+<section class="panel">
+<div class="row"><h2>连接质量</h2><small>近 30 秒</small></div>
+<div class="stats"><div><small>蓝牙回报率</small><div class="metric"><span id="rate"></span> <small>Hz</small></div></div><div><small>本机转发 P95</small><div class="metric"><span id="delay"></span> <small>ms</small></div></div></div>
+<svg id="spark" viewBox="0 0 300 55" preserveAspectRatio="none" aria-label="模拟蓝牙回报率趋势"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#75edce" stop-opacity=".23"/><stop offset="1" stop-color="#75edce" stop-opacity="0"/></linearGradient></defs><path d="M0 12H300M0 32H300M0 52H300" stroke="#2c3745" stroke-dasharray="3 4"/><g id="plot"></g></svg>
+<small>转发耗时仅含应用内处理与提交。</small>
+</section>
+</div>
+</div>
+</section>
+<section id="game" hidden>
+<div class="intro row"><div><h1>游戏输出</h1><p>首版支持 Xbox 360。关闭输出后仍可通过蓝牙测试手柄。</p></div>
+<button id="enable" class="switch" role="switch" aria-label="启用 Xbox 360 游戏输出" aria-checked="true">已开启</button></div>
+<div class="duo guide">
+<section class="panel" aria-live="polite">
+<div class="row"><h2>输入与输出</h2><button class="link" data-go="diag">连接诊断 →</button></div>
+<div class="flow">
+<div class="endpoint"><small>蓝牙输入</small><b>Switch 2 Pro</b><span class="status" id="source"></span></div>
+<div id="arrow" class="arrow" aria-hidden="true">→</div>
+<div class="endpoint"><small>XInput</small><b>Xbox 360</b><span class="status" id="target"></span></div>
+</div>
+<div class="explain" id="gameHint"></div>
+<button id="gameAction" class="primary"></button>
+</section>
+<section class="panel">
+<div class="row"><h2>Xbox 按键</h2><button class="link" data-go="map">编辑映射 →</button></div>
+<div class="line"><span>ABXY 布局</span><strong id="layoutName"></strong></div>
+<div class="line"><span>实体 B</span><strong class="good" id="bExample"></strong></div>
+<div class="line"><span>扳机 ZL / ZR</span><strong>LT / RT · 数字</strong></div>
+<div class="line"><span>GL / GR / C</span><strong id="extraCount"></strong></div>
+<p>改变布局只影响键值。游戏看到的设备始终是 Xbox 360，按键图标由游戏决定。</p>
+</section>
+</div>
+<details class="panel"><summary>后续计划 · 首版暂不支持</summary>
+<p>优先验证虚拟有线 Switch 2 Pro 与 Steam Input。后续再评估 DualShock 4、DualSense、键鼠映射和独立的 DSU 体感转发。</p>
+</details>
+</section>
+<section id="map" hidden>
+<div class="intro row"><div><h1>按键映射</h1><p>在本次演示中即时生效，刷新后恢复默认。</p></div><button id="reset">恢复默认</button></div>
+<div class="duo">
+<div class="panel">
+<h2>动作键布局</h2><p>左侧为实体按键，右侧为 Xbox 360 映射预览。</p>
+<div class="pairing"><button data-mode="pos">按位置对应</button><button data-mode="abc">按字母对应</button></div>
+<div id="pairs" class="keygrid"></div>
+<hr><button class="link" data-go="home">返回手柄测试 →</button>
+</div>
+<div class="panel">
+<h2>摇杆死区</h2><p>调高死区可过滤轻微漂移，也会减弱小幅操作。</p>
+<label for="dz" class="row">左右摇杆联动 <output class="value" id="pct">8%</output></label>
+<input id="dz" type="range" min="0" max="30" value="8">
+<hr><h2>扩展按键</h2>
+<div id="extra"></div>
+</div></div></section>
+<section id="diag" hidden>
+<div class="intro row"><div><h1>连接诊断</h1><p>按输入传递的顺序检查各个环节。</p></div><button data-go="home">返回手柄</button></div>
+<div class="panel check" aria-live="polite">
+<div class="row"><div><h2>01　Windows 蓝牙</h2><p id="radioHint"></p></div><span class="status" id="radio"></span></div>
+<div class="row"><div><h2>02　手柄输入</h2><p id="inputHint"></p></div><span class="status" id="input"></span></div>
+<div class="row"><div><h2>03　虚拟 Xbox 360 手柄</h2><p id="outputHint"></p></div><span class="status" id="output"></span></div>
+<div style="margin-top:22px"><button id="fix" class="primary"></button></div>
+</div>
+</section>
+<footer><label class="group">演示场景<select id="scene"><option value="ready">Xbox 360 已就绪</option><option value="disabled">仅测试输入</option><option value="idle">等待连接</option><option value="search" disabled>搜索中</option><option value="missing">缺少输出组件</option><option value="failed">输出异常</option><option value="off">电脑蓝牙关闭</option></select></label><span>仅演示界面交互，不访问蓝牙或安装驱动</span></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const keys = ['A','B','X','Y'];
+const extras = ['GL','GR','C'];
+const mapKey = k => $('layout').value === 'pos' ? ({A:'B',B:'A',X:'Y',Y:'X'})[k] : k;
+let link='online', enabled=true, component='ready', lastKey='', timer;
+const online=()=>link==='online';
+const outputState=()=>!enabled?'disabled':!online()?'waiting':component;
+const pages=['home','game','map','diag'];
+function show(page){
+  for (const id of pages) $(id).hidden=id!==page;
+  document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===page));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.page||b.dataset.go));
+$('keys').innerHTML=keys.map((key,i)=>'<g data-key="'+key+'" transform="translate('+[454,420,420,386][i]+' '+[120,154,86,120][i]+')"><circle r="17"/><text y="5" stroke="none">'+key+'</text></g>').join('');
+function testKey(k){
+  if(!online()||(!keys.includes(k)&&!extras.includes(k)))return;
+  lastKey=k;
+  const key=document.querySelector('[data-key="'+k+'"],[data-extra="'+k+'"]');
+  key.classList.add('lit');
+  clearTimeout(key.timeout);
+  key.timeout=setTimeout(()=>key.classList.remove('lit'),400);
+  displayEvent();
+}
+$('keys').onclick=e=>testKey(e.target.closest('[data-key]')?.dataset.key);
+document.querySelectorAll('[data-extra]').forEach(b=>b.onclick=()=>testKey(b.dataset.extra));
+document.addEventListener('keydown',e=>{
+  if(!$('home').hidden&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!=='SELECT')testKey(e.key.toUpperCase());
+});
+function displayEvent(){
+  let value='等待有效输入';
+  if(online()){
+    value='点击图中 A、B、X、Y 测试';
+    if(lastKey){
+      const dest=extras.includes(lastKey)?$('bind'+lastKey).value:mapKey(lastKey);
+      const prefix=outputState()==='ready'?'':'映射预览 · ';
+      value=prefix+'实体 '+lastKey+' → '+(dest?'Xbox '+dest:'未映射');
+    }
+  }
+  $('event').textContent=value;
+}
+const graph='M0 16 L10 17 20 14 30 15 40 19 50 15 60 15 70 16 80 14 90 17 100 15 110 14 120 24 130 18 140 16 150 17 160 14 170 15 180 14 190 18 200 17 210 14 220 17 230 23 240 16 250 14 260 17 270 16 280 15 290 17 300 15';
+$('plot').innerHTML='<path d="'+graph+' V55H0Z" fill="url(#area)"/><path d="'+graph+'" stroke="#75edce" stroke-width="2" fill="none"/>';
+const outputs={
+  ready:['已就绪','good','Xbox 360 已就绪，可以启动支持 XInput 的游戏。','若游戏没有响应，请检查游戏内的手柄选择和 Steam Input 设置。部分游戏需要重新启动。'],
+  disabled:['已关闭','','仅测试输入。按键映射可预览，游戏不会收到输入。','虚拟手柄已关闭。重新开启输出时会使用当前按键布局，无需重新连接蓝牙。'],
+  missing:['缺少组件','warn','蓝牙输入正常。缺少 Xbox 360 输出组件，可继续测试按键。','请先配置虚拟手柄组件，再重试 Xbox 输出。无需断开蓝牙。'],
+  failed:['输出异常','warn','蓝牙输入正常。Xbox 360 输出已停止，请重试。','虚拟手柄提交失败。请重试输出，若仍然失败，请检查组件状态。'],
+  waiting:['等待输入','','','收到有效蓝牙输入后会自动启动 Xbox 360 输出。']
+};
+const linkHints={
+  idle:'拔掉 USB 线，点击搜索，再长按手柄顶部的 SYNC 键。',
+  search:'请长按 SYNC 键，直到指示灯循环闪烁。',
+  off:'电脑蓝牙已关闭。请先在 Windows 设置中打开蓝牙。'
+};
+function label(id,txt,cls=''){
+  $(id).textContent=txt;
+  $(id).className='status '+cls;
+}
+function render(){
+  const state=outputState(), ready=state==='ready', off=link==='off', busy=link==='search';
+  const [status,tone,hint,detail]=outputs[state];
+  const connected=online();
+  $('scene').value=connected?state:link;
+  $('hint').textContent=connected?hint:linkHints[link];
+  $('connect').textContent=connected?'断开连接':busy?'取消搜索':off?'查看诊断':'搜索手柄';
+  $('connect').className=connected||busy?'':'primary';
+  $('pad').classList.toggle('online',connected);
+  $('sync').style.display=!connected&&!off?'':'none';
+  $('led').firstElementChild.setAttribute('fill',connected?'#75edce':'#0a1016');
+  $('plot').style.display=connected?'':'none';
+  $('power').textContent=connected?'电量  7 / 9':'电量  —';
+  $('rate').textContent=connected?'66':'—';
+  $('delay').textContent=ready?'0.38':'—';
+  document.querySelectorAll('[data-extra]').forEach(b=>b.disabled=!connected);
+  const linkStatus=connected?'正常':off?'蓝牙关闭':busy?'搜索中':'未连接';
+  for(const id of ['state','input','source']){
+    label(id,id==='state'&&connected?'蓝牙输入正常':linkStatus,connected?'good':off?'warn':'');
+  }
+  for(const id of ['virtual','target','output'])label(id,status,tone);
+  $('enable').setAttribute('aria-checked',String(enabled));
+  $('enable').textContent=enabled?'已开启':'已关闭';
+  $('arrow').textContent=ready?'→':'···';
+  $('arrow').classList.toggle('good',ready);
+  $('gameHint').textContent=state==='waiting'?linkHints[link]:detail;
+  $('gameAction').textContent=state==='disabled'?'开启 Xbox 输出':state==='missing'?'查看组件诊断':state==='failed'?'重试 Xbox 输出':ready?'测试手柄':off?'查看蓝牙诊断':'前往连接';
+  $('outAction').textContent=state==='missing'?'设置游戏输出 →':state==='failed'?'排查游戏输出 →':'管理游戏输出 →';
+  label('radio',off?'已关闭':'可用',off?'warn':'good');
+  $('radioHint').textContent=off?'在 Windows 设置的“蓝牙和设备”中启用蓝牙，然后重试。':'适配器支持低功耗蓝牙（BLE）。';
+  $('inputHint').textContent=connected?'已收到有效的按键与摇杆报告。':off?'蓝牙打开后才能搜索。':linkHints[link];
+  $('outputHint').textContent=detail;
+  $('fix').textContent=off?'模拟开启蓝牙':!connected?'前往连接':state==='missing'?'模拟组件就绪并重试':state==='failed'?'重试 Xbox 输出':ready?'返回测试':'管理游戏输出';
+  displayEvent();
+}
+function changeLink(next){
+  clearTimeout(timer);
+  link=next;
+  lastKey='';
+  document.querySelectorAll('.lit').forEach(key=>key.classList.remove('lit'));
+  render();
+  if(link==='search')timer=setTimeout(()=>changeLink('online'),2300);
+}
+$('connect').onclick=()=>link==='off'?show('diag'):changeLink(link==='idle'?'search':'idle');
+$('enable').onclick=()=>{enabled=!enabled;render()};
+$('gameAction').onclick=()=>{
+  const state=outputState();
+  if(state==='disabled'){enabled=true;render()}
+  else if(state==='failed'){component='ready';render()}
+  else show(state==='missing'||link==='off'?'diag':'home');
+};
+$('fix').onclick=()=>{
+  if(link==='off')changeLink('idle');
+  else if(online()&&!enabled){show('game');return}
+  else if(online()){component='ready';render()}
+  show('home');
+};
+$('scene').onchange=e=>{
+  const scenario=e.target.value;
+  enabled=scenario!=='disabled';
+  component=['missing','failed'].includes(scenario)?scenario:'ready';
+  changeLink(['idle','off'].includes(scenario)?scenario:'online');
+  show('home');
+};
+function updateMap(mode){
+  $('layout').value=mode;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  $('pairs').innerHTML=keys.map(k=>'<div><kbd>'+k+'</kbd> → <kbd>'+mapKey(k)+'</kbd></div>').join('');
+  $('layoutName').textContent=mode==='pos'?'按位置对应':'按字母对应';
+  $('bExample').textContent='Xbox '+mapKey('B');
+  $('extraCount').textContent=extras.filter(k=>$('bind'+k).value).length+' / 3 已映射';
+  displayEvent();
+}
+$('layout').onchange=e=>updateMap(e.target.value);
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>updateMap(b.dataset.mode));
+$('extra').innerHTML=extras.map(k=>'<label class="line">'+k+'<select id="bind'+k+'"><option value="">不映射</option>'+[...keys,'LB','RB','LS','RS'].map(t=>'<option value="'+t+'">Xbox '+t+'</option>').join('')+'</select></label>').join('');
+$('extra').onchange=()=>updateMap($('layout').value);
+$('dz').oninput=()=>$('pct').textContent=$('dz').value+'%';
+$('reset').onclick=()=>{
+  $('dz').value=8;
+  $('dz').oninput();
+  for(const k of extras)$('bind'+k).value='';
+  updateMap('pos');
+};
+updateMap('pos');
+render();
+</script>
+</body>
+</html>

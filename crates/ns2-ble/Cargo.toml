@@ -1,0 +1,11 @@
+[package]
+name = "ns2-ble"
+version.workspace = true
+edition.workspace = true
+[dependencies]
+ns2-core.workspace = true
+tokio.workspace = true
+windows = { version = "0.62", features = ["Devices_Bluetooth_Advertisement","Devices_Bluetooth_GenericAttributeProfile","Devices_Radios","Storage_Streams","Foundation_Collections","Win32_System_WinRT"] }
+
+[features]
+test-replay = []
