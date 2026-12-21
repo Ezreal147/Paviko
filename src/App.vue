@@ -4,6 +4,7 @@ import { storeToRefs } from 'pinia'
 import { useController } from './store'
 import { eventText, linkLabels, mapped, outputLabels, radioLabels } from './display'
 import ControllerPad from './ControllerPad.vue'
+import OutputSetup from './OutputSetup.vue'
 import Mapping from './Mapping.vue'
 import EntryArrow from './EntryArrow.vue'
 
@@ -14,6 +15,7 @@ onMounted(store.connect)
 
 const outputs = [{ kind: 'xbox360', label: 'Xbox 360 · XInput' }] as const
 type Page = 'home' | 'game' | 'mapping' | 'diag'
+const outputSetup = ref<InstanceType<typeof OutputSetup>>()
 function escapeHome(event: KeyboardEvent) {
   if (
     event.key === 'Escape' &&
@@ -21,7 +23,7 @@ function escapeHome(event: KeyboardEvent) {
     !event.isComposing &&
     !(event.target instanceof HTMLSelectElement)
   )
-    void navigate('home')
+    if (!outputSetup.value?.cancel()) void navigate('home')
 }
 onMounted(() => window.addEventListener('keydown', escapeHome))
 onUnmounted(() => window.removeEventListener('keydown', escapeHome))
@@ -311,6 +313,7 @@ const trend = computed(() => {
             {{ p.enabled ? '已开启' : '已关闭' }}
           </button>
         </div>
+        <OutputSetup ref="outputSetup" :active="s.output === 'ready' || s.output === 'starting'" :repair="retry" />
         <div class="duo">
           <section class="panel">
             <div class="row">

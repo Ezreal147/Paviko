@@ -1,6 +1,6 @@
 import { computed, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
-import { act, save, subscribe, type Action, type Snapshot, type Preferences } from './bridge'
+import { components, installComponent, type ComponentId, act, save, subscribe, type Action, type Snapshot, type Preferences } from './bridge'
 
 export const useController = defineStore('controller', () => {
   const snapshot = shallowRef<Snapshot>()
@@ -82,5 +82,42 @@ export const useController = defineStore('controller', () => {
     }
   }
 
-  return { snapshot, prefs, rates, error, connect, send, edit }
+  const detected = ref<Record<ComponentId, boolean>>()
+  const installing = ref<ComponentId>()
+  const checking = ref(false)
+  const setupMessage = ref('')
+
+  async function inspectComponents() {
+    if (checking.value || installing.value) return
+    checking.value = true
+    setupMessage.value = ''
+    try {
+      detected.value = await components()
+    } catch (reason) {
+      detected.value = undefined
+      setupMessage.value = String(reason)
+    } finally {
+      checking.value = false
+    }
+  }
+
+  async function setup(id: ComponentId) {
+    if (checking.value || installing.value) return
+    installing.value = id
+    let message: string
+    try {
+      message = await installComponent(id)
+    } catch (reason) {
+      message = String(reason)
+    } finally {
+      installing.value = undefined
+    }
+    await inspectComponents()
+    setupMessage.value = message + setupMessage.value
+  }
+
+  return {
+    snapshot, prefs, rates, error, connect, send, edit,
+    detected, installing, checking, setupMessage, inspectComponents, setup,
+  }
 })

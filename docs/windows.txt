@@ -1,4 +1,4 @@
-Paviko 0.1.0  |  Windows 11 x64
+Paviko 0.1.1  |  Windows 11 x64
 
 开始使用
 运行 paviko.exe，或通过安装程序安装到当前账户。需要 Microsoft Edge WebView2 运行时。
@@ -12,7 +12,7 @@ Paviko 0.1.0  |  Windows 11 x64
 游戏输出
 在首页打开「游戏输出」，启用 Xbox 360。显示「已就绪」后即可在支持 XInput 的游戏中使用。
 游戏内可开启震动。如有多个手柄，请在游戏中选择对应的 Xbox 360 手柄。
-游戏输出依赖 VIIPER 0.10.1 和 usbip-win2 0.9.8.1，需单独安装。本安装包不包含驱动。
+游戏输出依赖 VIIPER 0.10.1 和 usbip-win2 0.9.8.1，可在「游戏输出 → 输出组件」中分别确认安装。安装前请关闭正在运行的游戏输出。确认后，Windows PowerShell 将请求管理员权限，从 GitHub 下载组件并校验文件哈希和签名。请使用默认目录，安装驱动后手动重启 Windows。重启后点击「重新检查」，连接手柄并确认 Xbox 360 显示「已就绪」。
 未安装输出组件时仍可连接手柄和调整按键映射。
 
 设置与支持
@@ -22,4 +22,4 @@ Paviko 0.1.0  |  Windows 11 x64
 
 本版本未签名。请确认文件来源，解压后可对照 SHA256SUMS 核对文件。
 
-使用说明与组件下载见 https://github.com/Ezreal147/Paviko#游戏输出
+使用说明与组件下载见 https://github.com/Ezreal147/Paviko/blob/v0.1.1/README.md#游戏输出

@@ -92,7 +92,9 @@ impl Backend {
                 m.link(l, h);
             }
             Update::Frame(p, t) => {
-                if let Some(x) = m.frame(p, t) {
+                if let Some(x) = m.frame(p, t)
+                    && let Ok(_guard) = crate::setup::INSTALL_LOCK.try_lock()
+                {
                     self.output.submit(x, t)
                 }
             }

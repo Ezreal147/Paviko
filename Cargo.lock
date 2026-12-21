@@ -258,7 +258,7 @@ dependencies = [
 
 [[package]]
 name = "ble-probe"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ns2-ble",
  "ns2-core",
@@ -2082,7 +2082,7 @@ checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 
 [[package]]
 name = "ns2-ble"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ns2-core",
  "tokio",
@@ -2091,11 +2091,11 @@ dependencies = [
 
 [[package]]
 name = "ns2-core"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "ns2-output"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ns2-core",
  "tempfile",
@@ -2430,7 +2430,7 @@ dependencies = [
 
 [[package]]
 name = "paviko"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ns2-ble",
  "ns2-core",
@@ -4544,7 +4544,7 @@ dependencies = [
 
 [[package]]
 name = "xinput-monitor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "windows-sys 0.61.2",
 ]

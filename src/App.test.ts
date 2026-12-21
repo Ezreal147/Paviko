@@ -7,13 +7,14 @@ import App from './App.vue'
 import * as bridge from './bridge'
 import type { Snapshot } from './bridge'
 
-vi.mock('./bridge', () => ({ subscribe: vi.fn(), save: vi.fn(), act: vi.fn() }))
+vi.mock('./bridge', () => ({ components: vi.fn(), installComponent: vi.fn(), subscribe: vi.fn(), save: vi.fn(), act: vi.fn() }))
 enableAutoUnmount(afterEach)
 
 let push: (state: Snapshot) => void
 let state: Snapshot
 beforeEach(() => {
   vi.resetAllMocks()
+  vi.mocked(bridge.components).mockResolvedValue({ viiper: false, usbip: false })
   state = {
     prefs: {
       enabled: true,
@@ -340,4 +341,52 @@ test('each grip triggers its own HD vibration with Bluetooth alone', async () =>
   push({ ...state, link: 'interrupted' })
   await nextTick()
   expect(grips.every((g) => g.attributes('disabled') !== undefined)).toBe(true)
+})
+
+test('component setup is explicit, serialized and reports cancellation across navigation', async () => {
+  const { click, ui } = await open()
+  await click('游戏输出')
+  expect(bridge.installComponent).not.toHaveBeenCalled()
+  let cancel!: (reason: string) => void
+  vi.mocked(bridge.installComponent).mockReturnValueOnce(new Promise((_, reject) => { cancel = reject }))
+  await click('安装 VIIPER')
+  await click('确认安装')
+  await click('返回')
+  await click('游戏输出')
+  expect(ui.get('[data-install="usbip"]').attributes('disabled')).toBeDefined()
+  expect(bridge.installComponent).toHaveBeenCalledExactlyOnceWith('viiper')
+  cancel('已取消安装')
+  await flushPromises()
+  expect(ui.text()).toContain('已取消安装')
+  expect(ui.get('[data-install="usbip"]').attributes('disabled')).toBeUndefined()
+})
+
+test('driver setup explains restart, allows backing out and checks the installed file again', async () => {
+  const { click, ui } = await open()
+  await click('游戏输出')
+  await click('安装 usbip-win2')
+  expect(ui.text()).toContain('重启')
+  await click('取消')
+  expect(bridge.installComponent).not.toHaveBeenCalled()
+  await click('安装 usbip-win2')
+  vi.mocked(bridge.components).mockResolvedValue({ viiper: false, usbip: true })
+  vi.mocked(bridge.installComponent).mockResolvedValue('请重启 Windows')
+  await click('确认安装')
+  expect(bridge.installComponent).toHaveBeenCalledExactlyOnceWith('usbip')
+  expect(ui.text()).toContain('请重启 Windows')
+  expect(ui.get('[data-install="usbip"]').text()).toContain('已安装')
+})
+
+test('Escape dismisses setup before leaving game output and active output blocks setup', async () => {
+  const { click, ui } = await open()
+  await click('游戏输出')
+  await click('安装 VIIPER')
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+  await nextTick()
+  expect(ui.get('h1').text()).toBe('游戏输出')
+  expect(ui.text()).not.toContain('确认安装')
+  push({ ...state, link: 'online', output: 'ready' })
+  await nextTick()
+  expect(ui.get('[data-install="viiper"]').attributes('disabled')).toBeDefined()
+  expect(bridge.installComponent).not.toHaveBeenCalled()
 })

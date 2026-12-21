@@ -36,3 +36,8 @@ export async function subscribe(onState:(snapshot:Snapshot)=>void) {
   channel.onmessage = s => { try { onState(s) } finally { void invoke('ack') } }
   await invoke('subscribe',{channel})
 }
+
+export type ComponentId = 'viiper' | 'usbip'
+export const components = () => invoke<Record<ComponentId, boolean>>('components')
+export const installComponent = (component: ComponentId) =>
+  invoke<string>('install_component', { component })

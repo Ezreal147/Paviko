@@ -2,6 +2,7 @@
 mod backend;
 mod config;
 mod model;
+mod setup;
 use backend::{Backend, Shared};
 use model::Close;
 use ns2_ble::desktop::Command;
@@ -57,7 +58,9 @@ fn main() {
             backend::action,
             backend::ack,
             backend::subscribe,
-            backend::save
+            backend::save,
+            setup::components,
+            setup::install_component
         ])
         .setup(|app| {
             let dir = app.path().app_local_data_dir()?;

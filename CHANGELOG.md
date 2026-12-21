@@ -1,5 +1,11 @@
 # 更新日志
 
+## [Paviko v0.1.1](https://github.com/Ezreal147/Paviko/releases/tag/v0.1.1)（预发布）
+
+- 游戏输出页可检查和安装 VIIPER 与 usbip-win2。安装前校验 SHA-256 和发布者签名，驱动使用官方向导。
+- 无需连接手柄即可安装。每次只能安装一个组件，游戏输出正在运行时需先关闭输出。
+- 支持取消确认、查看失败原因和重新检查组件版本。安装结束后不会自动重启电脑。
+
 ## [Paviko v0.1.0](https://github.com/Ezreal147/Paviko/releases/tag/v0.1.0)（预发布）
 
 首个 Windows 11 x64 版本，支持单只 Nintendo Switch 2 Pro 手柄。Paviko 使用独立配置目录，首次启动采用默认设置。
