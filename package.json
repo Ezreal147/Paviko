@@ -1,7 +1,9 @@
 {
-  "name": "ns2-pro-controller",
+  "name": "paviko",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "repository": "github:Ezreal147/Paviko",
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {

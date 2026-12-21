@@ -1,4 +1,4 @@
-# NS2 Pro Controller · Windows 11 蓝牙手柄工具设计
+# Paviko · Windows 11 蓝牙手柄工具设计
 
 > 本文是最初的设计记录。当前功能、安装方式和限制以 [README](../README.md) 为准。
 

@@ -1,4 +1,6 @@
 [package]
+license.workspace = true
+repository.workspace = true
 name = "ns2-ble"
 version.workspace = true
 edition.workspace = true

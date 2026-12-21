@@ -2105,21 +2105,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ns2-pro"
-version = "0.1.0"
-dependencies = [
- "ns2-ble",
- "ns2-core",
- "ns2-output",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-single-instance",
- "tokio",
-]
-
-[[package]]
 name = "num-conv"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2441,6 +2426,21 @@ dependencies = [
  "base64ct",
  "rand_core",
  "subtle",
+]
+
+[[package]]
+name = "paviko"
+version = "0.1.0"
+dependencies = [
+ "ns2-ble",
+ "ns2-core",
+ "ns2-output",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-single-instance",
+ "tokio",
 ]
 
 [[package]]

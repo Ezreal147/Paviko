@@ -64,7 +64,7 @@ const trend = computed(() => {
         <svg viewBox="0 0 34 34" aria-hidden="true">
           <rect width="34" height="34" rx="10" fill="#75edce" />
           <path
-            d="M8 23V11l9 12V11m5 3h5m-2.5-2.5v5M22 22h5"
+            d="M9 25V9h9a5 5 0 0 1 0 10H9m13 3v5m-2.5-2.5h5"
             fill="none"
             stroke="#112b2a"
             stroke-width="2.6"
@@ -72,7 +72,7 @@ const trend = computed(() => {
             stroke-linejoin="round"
           />
         </svg>
-        NS2 Pro
+        Paviko
       </div>
       <button v-if="page !== 'home'" class="back" @click="navigate('home')">← 返回首页 <kbd>Esc</kbd></button>
       <span v-else-if="s" class="radio" :class="{ warn: radioOff }">

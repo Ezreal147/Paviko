@@ -1,4 +1,6 @@
 [package]
+license.workspace = true
+repository.workspace = true
 name = "xinput-monitor"
 edition.workspace = true
 version.workspace = true

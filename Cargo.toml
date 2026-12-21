@@ -2,6 +2,8 @@
 resolver = "3"
 members = ["crates/ns2-core","crates/ns2-ble","tools/ble-probe","src-tauri","crates/ns2-output","tools/xinput-monitor"]
 [workspace.package]
+license = "MIT"
+repository = "https://github.com/Ezreal147/Paviko"
 edition = "2024"
 version = "0.1.0"
 [workspace.dependencies]

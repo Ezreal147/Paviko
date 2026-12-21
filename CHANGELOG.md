@@ -1,6 +1,6 @@
 # 更新日志
 
-## 0.1.0
+## [Paviko v0.1.0](https://github.com/Ezreal147/Paviko/releases/tag/v0.1.0)（预发布）
 
 首个 Windows 11 x64 版本，支持单只 Nintendo Switch 2 Pro 手柄。
 

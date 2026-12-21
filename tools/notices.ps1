@@ -24,7 +24,7 @@ try {
     $out=New-Item -ItemType Directory -Force target/delivery
     $items | Select-Object ecosystem,name,version,license | Export-Csv -Encoding utf8 (Join-Path $out 'dependencies.csv')
     $notices = [System.Text.StringBuilder]::new()
-    [void]$notices.AppendLine("NS2 Pro - Windows x64 dependency inventory (includes build dependencies).")
+    [void]$notices.AppendLine("Paviko - Windows x64 dependency inventory (includes build dependencies).")
     $texts=@{}
     foreach($item in $items) {
         $title="$($item.ecosystem) $($item.name) $($item.version) [$($item.license)]"

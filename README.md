@@ -2,7 +2,7 @@
   <img src="src-tauri/icons/logo.svg" alt="" width="80" height="80">
 </p>
 
-<h1 align="center">NS2 Pro Controller</h1>
+<h1 align="center">Paviko</h1>
 
 <p align="center">在 Windows 11 上通过蓝牙连接 Switch 2 Pro 手柄，使用 Xbox 360 兼容模式玩游戏。</p>
 
@@ -11,18 +11,18 @@
   <a href="#游戏输出">游戏输出</a> ·
   <a href="CONTRIBUTING.md">参与开发</a> ·
   <a href="CHANGELOG.md">更新日志</a> ·
-  <a href="https://github.com/Ezreal147/NS2PROController/issues">问题反馈</a>
+  <a href="https://github.com/Ezreal147/Paviko/issues">问题反馈</a>
 </p>
 
-![NS2 Pro 首页，展示手柄按键、握把震动、游戏输出和连接状态](docs/images/home.png)
+![Paviko 首页，展示手柄按键、握把震动、游戏输出和连接状态](docs/images/home.png)
 
-NS2 Pro 是一款使用 Rust、Tauri 2 和 Vue 3 构建的非官方桌面应用。通过 Windows 原生 BLE 接口连接一只 Nintendo Switch 2 Pro 手柄，无需先在 Windows 设置中配对。界面截图使用示例数据。
+Paviko（帕维可，读作 Pa-vi-ko）是一款使用 Rust、Tauri 2 和 Vue 3 构建的非官方桌面应用。通过 Windows 原生 BLE 接口连接一只 Nintendo Switch 2 Pro 手柄，无需先在 Windows 设置中配对。界面截图使用示例数据。
 
 ## 快速开始
 
 需要 Windows 11 x64、支持低功耗蓝牙的适配器和 Microsoft Edge WebView2 运行时。
 
-1. [从源码构建](#从源码构建)并启动 NS2 Pro。应用仅运行一个实例，已最小化时可从系统托盘打开。
+1. 从 [v0.1.0 预发布页](https://github.com/Ezreal147/Paviko/releases/tag/v0.1.0) 下载安装程序，或解压便携包运行 **paviko.exe**。文件未签名，请核对 SHA256SUMS。也可以[从源码构建](#从源码构建)。应用仅运行一个实例，已最小化时可从系统托盘打开。
 2. 拔掉手柄 USB 线。点击 **搜索手柄**，长按手柄顶部 USB-C 接口旁的 **SYNC**，直到指示灯循环闪烁。
 3. 如果发现多只手柄，按地址尾号和信号强度选择。连接成功后，1 号玩家灯常亮，首页会显示按键、摇杆和估算电量。
 4. 点击图中左右握把的波形图标，可分别感受两侧短震。此功能直接使用蓝牙，可独立于游戏输出使用。
@@ -58,14 +58,14 @@ NS2 Pro 是一款使用 Rust、Tauri 2 和 Vue 3 构建的非官方桌面应用�
 按[贡献指南](CONTRIBUTING.md)准备 Node.js 24、pnpm 11.25.0、Rustup、MSVC 和 Windows SDK。在 PowerShell 中执行以下命令。
 
 ```powershell
-git clone https://github.com/Ezreal147/NS2PROController.git
-Set-Location NS2PROController
+git clone https://github.com/Ezreal147/Paviko.git
+Set-Location Paviko
 pnpm install --frozen-lockfile
 cargo fetch --locked
 pnpm tauri build --bundles nsis
 ```
 
-桌面程序位于 `target/release/ns2-pro.exe`，安装程序位于 `target/release/bundle/nsis/`。开发时运行 `pnpm tauri dev`。
+桌面程序位于 `target/release/paviko.exe`，安装程序位于 `target/release/bundle/nsis/`。开发时运行 `pnpm tauri dev`。
 
 ## 已知限制
 
@@ -80,4 +80,6 @@ pnpm tauri build --bundles nsis
 
 感谢 [switch2_controller_research](https://github.com/ndeadly/switch2_controller_research)、[Switch2BTLink](https://github.com/KumuIi/Switch2BTLink)、[Switch2Connect](https://github.com/TommyWabg/Switch2Connect)、[linux-switch2](https://github.com/novakpetya/linux-switch2)、[VIIPER](https://github.com/Alia5/VIIPER) 和 [usbip-win2](https://github.com/vadimgrn/usbip-win2) 等项目提供的公开资料与工具。
 
-本项目独立开发，与 Nintendo 或 Microsoft 无官方关联。相关商标归各自所有者。第三方依赖和外部组件沿用各自的许可证。
+## 许可证
+
+Paviko 使用 [MIT 许可证](LICENSE)。本项目独立开发，与 Nintendo 或 Microsoft 无官方关联。相关商标归各自所有者。第三方依赖和外部组件沿用各自的许可证。

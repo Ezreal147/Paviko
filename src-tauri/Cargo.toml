@@ -1,8 +1,10 @@
 [package]
-name = "ns2-pro"
+license.workspace = true
+repository.workspace = true
+name = "paviko"
 version.workspace = true
 edition.workspace = true
-default-run = "ns2-pro"
+default-run = "paviko"
 [build-dependencies]
 tauri-build = {version="2", features= [] }
 [dependencies]

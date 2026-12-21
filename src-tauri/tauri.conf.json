@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "NS2 Pro",
+  "productName": "Paviko",
   "version": "0.1.0",
   "identifier": "com.ns2pro.controller",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "NS2 Pro",
+        "title": "Paviko",
         "label": "main",
         "width": 1060,
         "height": 720,
@@ -39,6 +39,8 @@
   },
   "bundle": {
     "active": true,
+    "publisher": "Ezreal147",
+    "licenseFile": "../LICENSE",
     "targets": [
       "nsis"
     ],

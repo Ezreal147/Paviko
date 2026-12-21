@@ -10,7 +10,7 @@ use tokio::{
     time::{MissedTickBehavior, interval, timeout},
 };
 
-pub const HELP: &str = "NS2 Pro · BLE 探针（无配对、无游戏输出）
+pub const HELP: &str = "Paviko · BLE 探针（无配对、无游戏输出）
   ble-probe check
   ble-probe replay <文件>
   ble-probe capture <秒数 1..7200> <新文件> [--fast]

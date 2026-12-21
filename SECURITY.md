@@ -2,7 +2,7 @@
 
 请勿在公开 Issue 或 PR 中发布可利用的漏洞、认证信息、真实蓝牙地址、抓包或个人日志。
 
-优先通过 [GitHub 私密漏洞报告](https://github.com/Ezreal147/NS2PROController/security/advisories/new) 联系维护者。如果入口不可用，请先在 Issue 中请求私下联系，仅说明受影响版本和组件。
+优先通过 [GitHub 私密漏洞报告](https://github.com/Ezreal147/Paviko/security/advisories/new) 联系维护者。如果入口不可用，请先在 Issue 中请求私下联系，仅说明受影响版本和组件。
 
 请提供应用版本、Windows 版本、影响范围、复现条件、最小化步骤及可能的缓解方案。使用合成数据替换设备标识和用户输入。
 

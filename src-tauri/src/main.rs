@@ -31,7 +31,7 @@ fn tray(app: &AppHandle) -> tauri::Result<()> {
         .build()?;
     TrayIconBuilder::with_id("pad")
         .icon(app.default_window_icon().unwrap().clone())
-        .tooltip("NS2 Pro")
+        .tooltip("Paviko")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|a, e| match e.id().as_ref() {
@@ -99,7 +99,7 @@ fn main() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("启动 NS2 Pro 失败");
+        .expect("启动 Paviko 失败");
     app.run(|app, event| {
         if let tauri::RunEvent::Exit = event {
             let s = app.state::<Shared>();
