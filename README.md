@@ -51,7 +51,7 @@ Paviko（帕维可，读作 Pa-vi-ko）是一款使用 Rust、Tauri 2 和 Vue 3 
 
 **蓝牙正常但游戏无响应**　先查看连接诊断，确认组件和驱动正常。若电脑还接有其他接收器，请在游戏中选中对应的 Xbox 360 手柄。请勿为排障关闭驱动签名检查。
 
-**如何退出或迁移配置**　右键托盘图标选择「完全退出」。设置保存在 `%LOCALAPPDATA%\com.ns2pro.controller\settings.json`。导出的 `diagnostics.txt` 位于同一目录。
+**如何退出或查看配置**　右键托盘图标选择「完全退出」。设置保存在 `%LOCALAPPDATA%\io.github.ezreal147.paviko\settings.json`。导出的 `diagnostics.txt` 位于同一目录。
 
 ## 从源码构建
 

@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Paviko",
   "version": "0.1.0",
-  "identifier": "com.ns2pro.controller",
+  "identifier": "io.github.ezreal147.paviko",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "beforeBuildCommand": "pnpm build",
